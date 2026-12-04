@@ -1,4 +1,4 @@
-// hugko281: Samarbetat med karno058, Karl Nord, samma program
+// karno058: Samarbetat med hugko281, Hugo Kollegger, samma program
 #include <string> 
 #include <iostream> 
 #include <vector>
@@ -45,7 +45,7 @@ bool compare_time(Time const& left,Time const& right)
 	if(left.MIN < right.MIN){
 		return true;
 	}
-	else if((left.MIN == right.MIN) && (left.SEK < right.MIN)){
+	else if((left.MIN == right.MIN) && (left.SEK < right.SEK)){
 		return true;
 	}
 	else {

@@ -1,4 +1,4 @@
-// hugko281: Samarbetat med karno058, Karl Nord, samma program
+// karno058: Samarbetat med hugko281, Hugo Kollegger, samma program
 #include "runner.h"
 #include <vector>
 #include <iostream>
@@ -62,7 +62,7 @@ int main()
 			runner_placeholder = {};
 		}
 	} 
-	
+
 	for (int i{0}; i <  static_cast<int>(runners.size()); ++i)
 	{ 
 		cout << "Tider " + runners.at(i).firstName + ": "; 
