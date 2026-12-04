@@ -30,12 +30,11 @@ int main()
 		}
 		else
 		{
-			// lines.push_back(line);
 			for (int i{0}; i <  static_cast<int>(line.size()); ++i)
 			{
 				cha = line.at(i);
-				if (runner_placeholder.firstName == "" 
-					|| runner_placeholder.lastName == "")
+				if (runner_placeholder.firstName == "" || 
+					runner_placeholder.lastName == "")
 				{
 					if (!isspace(cha))
 					{ 
@@ -59,11 +58,11 @@ int main()
 					runner_placeholder.club += cha;
 				}
 			}
-
 			runners.push_back(runner_placeholder);
 			runner_placeholder = {};
 		}
 	} 
+	
 	for (int i{0}; i <  static_cast<int>(runners.size()); ++i)
 	{ 
 		cout << "Tider " + runners.at(i).firstName + ": "; 
@@ -74,22 +73,18 @@ int main()
 			{  
 				placeholder_time = {MIN,SEK};
 				runners.at(i).times.push_back(placeholder_time);
-				//runners.at(i).SEK.push_back(SEK);
 			} 
 			else 
 			{ 
 				break;
 			}
-
 		}  
 		sort(runners.at(i).times.begin(),runners.at(i).times.end(),compare_time);
-	//	sort(runners.at(i).MIN.begin(),runners.at(i).MIN.end()); 
-	//	sort(runners.at(i).SEK.begin(),runners.at(i).SEK.end()); 
 	} 
 	cout << "Efternamn   Förnamn           Klubb: Tider" << endl;
 	cout << string(42, '=') << endl;
 
-	sort(runners.begin(), runners.end(),compare_runner);
+	sort(runners.begin(), runners.end(), compare_runner);
 
 	for (int i = 0; i < static_cast<int>(runners.size()); ++i) 
 	{ 

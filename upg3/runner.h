@@ -4,11 +4,11 @@
 
 #include <string> 
 #include <vector> 
+
 struct Time
 {
     int MIN;
     int SEK;
-
 };
 struct Runner_Type
 { 
@@ -20,7 +20,6 @@ struct Runner_Type
 
 void print(Runner_Type const& runner); 
 bool compare_runner(Runner_Type const& left, Runner_Type const& right);
-bool compare_time(Time const& left,Time const& right);
-
+bool compare_time(Time const& left, Time const& right);
 
 #endif
