@@ -1,4 +1,4 @@
-// karno058: Samarbetat med hugko281, Hugo Kollegger, samma program
+// hugko281: Samarbetat med karno058, Karl Nord, samma program
 #ifndef RUNNER_H
 #define RUNNER_H 
 
@@ -10,6 +10,7 @@ struct Time
     int MIN;
     int SEK;
 };
+
 struct Runner_Type
 { 
     std::string firstName; 
