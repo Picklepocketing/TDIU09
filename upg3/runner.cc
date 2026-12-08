@@ -1,8 +1,9 @@
-// hugko281: Samarbetat med karno058, Karl Nord, samma program
+// karno058: Samarbetat med hugko281, Hugo Kollegger, samma program
 #include <string> 
 #include <iostream> 
 #include <vector>
 #include <iomanip>
+#include <string>
 
 #include "runner.h" 
 
@@ -52,4 +53,24 @@ bool compare_time(Time const& left,Time const& right)
     else {
         return false;
     }
+}
+
+Runner_Type input_runner(const std::string& line)
+{
+    std::istringstream iss{line};
+    Runner_Type runner{};
+    iss >> runner.firstName >> runner.lastName;
+    getline(iss, runner.club);
+    return runner;
+}
+
+std::vector<Runner_Type> read_runners()
+{
+    std::vector<Runner_Type> runners{};
+    std::string line{};
+    while (getline(std::cin, line) && line != "KLAR")
+    {
+        runners.push_back(input_runner(line));
+    }
+    return runners;
 }

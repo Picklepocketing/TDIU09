@@ -1,4 +1,4 @@
-// hugko281: Samarbetat med karno058, Karl Nord, samma program
+// karno058: Samarbetat med hugko281, Hugo Kollegger, samma program
 #include "runner.h"
 #include <sstream>
 #include <vector>
@@ -7,26 +7,6 @@
 #include <algorithm> 
 
 using namespace std;
-Runner_Type input_runner(const string& line)
-{
-    istringstream iss{line};
-    Runner_Type runner{};
-    iss >> runner.firstName >> runner.lastName;
-    getline(iss, runner.club);
-    return runner;
-}
-
-vector<Runner_Type> read_runners()
-{
-    vector<Runner_Type> runners{};
-    string line{};
-    while (getline(cin, line) && line != "KLAR")
-    {
-        runners.push_back(input_runner(line));
-    }
-    return runners;
-}
-
 void read_times(Runner_Type& runner)
 {
     int MIN{};
@@ -48,9 +28,9 @@ int main()
     cout << "Mata in deltagare:" << endl;
     runners = read_runners();
 
-    for (Runner_Type& runner : runners)
+    for (int i{0}; i < static_cast<int>(runners.size()); ++i)
     {
-        read_times(runner);
+        read_times(runners.at(i));
     }
 
     cout << "Efternamn   Förnamn           Klubb: Tider" << endl;
@@ -58,9 +38,9 @@ int main()
 
     sort(runners.begin(), runners.end(), compare_runner);
 
-    for (const Runner_Type& runner : runners) 
+    for (int i{0}; i < static_cast<int>(runners.size()); ++i) 
     { 
-        print(runner);
+        print(runners.at(i));
     }
     return 0;
 }
