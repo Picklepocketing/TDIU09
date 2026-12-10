@@ -6,16 +6,16 @@
 using namespace std;
 
 bool is_between(int const value,
-        int const min,
-        int const max)
+                int const min,
+                int const max)
 {
     return value >= min and value <= max;
 }
 
 string check_pixel(istream & is,
-        int     const   pixel_number,
-        int     const   rgb_level,
-        bool    const   has_alpha)
+                   int     const   pixel_number,
+                   int     const   rgb_level,
+                   bool    const   has_alpha)
 {
     int value;
     int values_per_pixel;
@@ -57,15 +57,15 @@ string check_pixel(istream & is,
 }
 
 string check_pixels(istream & is,
-        int     const   x,
-        int     const   y,
-        int     const   rgb_level,
-        string  const&  format)
+                    int     const   x,
+                    int     const   y,
+                    int     const   rgb_level,
+                    string  const&  format)
 {
     string pixel_result;
     bool is_alpha;
 
-    for (int pixel_count{1}; pixel_count <= x * y ; ++pixel_count)
+    for (int pixel_count{1}; pixel_count <= x * y; ++pixel_count)
     {
         if (format == "P3a")
         {
@@ -86,7 +86,7 @@ string check_pixels(istream & is,
 
 bool is_correct_format(string const & format)
 {
-    return format == "P3" || format == "P3a";
+    return format == "P3" or format == "P3a";
 }
 
 string check_image(istream & is)
@@ -125,23 +125,27 @@ string check_image(istream & is)
 }
 
 int main(int argc,
-        char* argv[])
+         char* argv[])
 {
-    if(argc != 2)
+    string source;
+    ifstream file;
+ 
+    if (argc != 2)
     {
         cout << "Incorrect number of command line arguments." << endl;
         return 0;
     }
-
-    string source{argv[1]};
+ 
+    source = argv[1];
     if (source == "cin")
     {
         cout << check_image(cin) << endl;
     }
     else
     {
-        ifstream file{source};
+        file.open(source);
         cout << check_image(file) << endl;
+        file.close();
     }
     return 0;
 }
